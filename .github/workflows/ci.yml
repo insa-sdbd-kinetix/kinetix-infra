@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verifications:
+    name: Vérifications (pre-commit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: pre-commit/action@v3.0.1
+
+  compose:
+    name: Fichiers Docker Compose valides
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier chaque compose des instances
+        run: |
+          shopt -s nullglob
+          fichiers=(instances/*/compose.y*ml instances/*/docker-compose.y*ml)
+          if [ ${#fichiers[@]} -eq 0 ]; then
+            echo "Aucun fichier compose pour l'instant, rien à vérifier."
+            exit 0
+          fi
+          for f in "${fichiers[@]}"; do
+            echo "Vérification de $f"
+            docker compose -f "$f" config --quiet --no-interpolate
+          done
