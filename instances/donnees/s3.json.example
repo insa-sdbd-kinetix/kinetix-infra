@@ -1,0 +1,11 @@
+{
+  "identities": [
+    {
+      "name": "kinetix",
+      "credentials": [
+        { "accessKey": "A_REMPLACER", "secretKey": "A_REMPLACER" }
+      ],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# VM donnees : tout ce qui doit survivre à un redémarrage.
+# Les secrets viennent du fichier .env posé sur la VM (jamais dans Git).
+name: kinetix-donnees
+
+services:
+  postgresql:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kinetix
+      POSTGRES_USER: kinetix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - /srv/postgresql/data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    mem_limit: 1700m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kinetix -d kinetix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}"]
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    mem_limit: 300m
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.80
+    restart: unless-stopped
+    command: >
+      server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+      -master.volumeSizeLimitMB=1024 -volume.max=0
+    volumes:
+      - /srv/objets:/data
+      - ./s3.json:/etc/seaweedfs/s3.json:ro
+    ports:
+      - "8333:8333"
+    mem_limit: 1g
+
+volumes:
+  redis-data:

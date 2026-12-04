@@ -17,3 +17,7 @@ desktop.ini
 .vscode/*
 !.vscode/extensions.json
 *.log
+
+# Secrets poses sur les VM, jamais dans Git
+instances/*/.env
+instances/*/s3.json
