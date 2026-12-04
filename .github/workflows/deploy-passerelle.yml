@@ -1,0 +1,45 @@
+# Déploie la passerelle (Caddy + API) à chaque fusion sur main.
+# Tourne sur le runner installé SUR la VM passerelle (étiquette "passerelle").
+name: Déployer la passerelle
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "instances/passerelle/**"
+      - ".github/workflows/deploy-passerelle.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-passerelle
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  deploy:
+    name: docker compose up sur la passerelle
+    runs-on: [self-hosted, passerelle]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Connexion à GHCR (lecture)
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Télécharger les images et redémarrer
+        working-directory: instances/passerelle
+        run: |
+          docker compose pull
+          docker compose up -d --remove-orphans
+
+      - name: Vérifier que l'API répond
+        run: |
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost/api/health; then exit 0; fi
+            sleep 3
+          done
+          echo "L'API ne répond pas après 60 s" >&2
+          docker compose -f instances/passerelle/compose.yaml logs --tail 50
+          exit 1
