@@ -1,0 +1,10 @@
+# En HTTP pour l'instant : le HTTPS automatique demandera un nom de domaine.
+:80 {
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		respond "Kinetix : l'interface arrive bientot. API : /api/health" 200
+	}
+}
