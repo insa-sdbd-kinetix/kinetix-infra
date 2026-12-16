@@ -1,0 +1,17 @@
+# Pipeline vision sur la VM vision. Ce n'est pas un service permanent : on le lance à la demande.
+#
+#   docker compose run --rm vision donnees/soccertrack_v2/mot/clips/128057.mp4 \
+#     --match 128057 --video-id v1 --debut 400 --fin 1150
+#
+# Les données (vidéos, calibration, poids) restent sur la VM, dans /srv/kinetix-vision.
+# Elles ne vont jamais dans Git ni dans l'image.
+services:
+  vision:
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-vision:latest
+    restart: "no"
+    volumes:
+      - /srv/kinetix-vision/donnees:/app/donnees
+      - /srv/kinetix-vision/resultats:/app/eval/resultats
+      - /srv/kinetix-vision/captures:/app/eval/captures
+    cpus: 8
+    mem_limit: 6g
