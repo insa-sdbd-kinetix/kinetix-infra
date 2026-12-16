@@ -4,7 +4,8 @@
 		reverse_proxy api:8000
 	}
 
+	# Tout le reste : l'interface Kinetix.
 	handle {
-		respond "Kinetix : l'interface arrive bientot. API : /api/health" 200
+		reverse_proxy front:80
 	}
 }
