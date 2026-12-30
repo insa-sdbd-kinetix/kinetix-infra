@@ -18,8 +18,7 @@ services:
       - front
 
   api:
-    # Pour figer une version : remplacer "latest" par "sha-<commit>" (voir les tags sur GHCR).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:latest
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-05defe66c469e78a537a2c007c00e81128df8ec8
     restart: unless-stopped
     environment:
       DONNEES_HOST: 192.168.1.69
@@ -29,7 +28,7 @@ services:
 
   front:
     # L'interface Kinetix (site construit, servi par son propre Caddy).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:latest
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-73da98f063bcc4c9a97d4876eb9b0033b1e17835
     restart: unless-stopped
     expose:
       - "80"
