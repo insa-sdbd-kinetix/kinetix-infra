@@ -18,7 +18,7 @@ services:
       - front
 
   api:
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-2bfc13a914373989828a6c3aea90b8080d62c809
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-6bf978d2c6a788de446c763cc6d214af66d7440b
     restart: unless-stopped
     environment:
       DONNEES_HOST: 192.168.1.69
@@ -32,7 +32,7 @@ services:
 
   front:
     # L'interface Kinetix (site construit, servi par son propre Caddy).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-2c9a51eb59008373755d75eee950fe3798afa66a
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-6afdfc17009835f41f9ff4790ea08abc1c0b0ad5
     restart: unless-stopped
     expose:
       - "80"
