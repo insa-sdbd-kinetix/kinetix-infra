@@ -18,7 +18,7 @@ services:
       - front
 
   api:
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-6188245eafdb603634cfabf94f12172775093155
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-2bfc13a914373989828a6c3aea90b8080d62c809
     restart: unless-stopped
     environment:
       DONNEES_HOST: 192.168.1.69
