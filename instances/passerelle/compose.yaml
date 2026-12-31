@@ -32,7 +32,7 @@ services:
 
   front:
     # L'interface Kinetix (site construit, servi par son propre Caddy).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-14c74338a9f6856c394389885759a743e09a1175
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-2c9a51eb59008373755d75eee950fe3798afa66a
     restart: unless-stopped
     expose:
       - "80"
