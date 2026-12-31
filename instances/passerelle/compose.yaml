@@ -18,17 +18,21 @@ services:
       - front
 
   api:
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-05defe66c469e78a537a2c007c00e81128df8ec8
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-6188245eafdb603634cfabf94f12172775093155
     restart: unless-stopped
     environment:
       DONNEES_HOST: 192.168.1.69
+      RESULTATS_DIR: /resultats
+    volumes:
+      # Résultats de vision copiés à la main sur la VM, jamais dans Git.
+      - /srv/resultats:/resultats:ro
     expose:
       - "8000"
     mem_limit: 2g
 
   front:
     # L'interface Kinetix (site construit, servi par son propre Caddy).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-73da98f063bcc4c9a97d4876eb9b0033b1e17835
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-14c74338a9f6856c394389885759a743e09a1175
     restart: unless-stopped
     expose:
       - "80"

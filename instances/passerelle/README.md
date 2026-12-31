@@ -5,6 +5,14 @@ Caddy sert de point d’entrée pour le front et l’API. Chaque fusion sur
 Le runner télécharge les images, applique la configuration et vérifie
 `/api/health`. Vérifier aussi que l’interface s’affiche après le déploiement.
 
+## Résultats de match
+
+L’API lit les paires `<id>.json` et `<id>.analyse.json` du dossier
+`/srv/resultats` de la VM, monté en lecture seule. Les fichiers sont copiés
+à la main, hors Git, et doivent être lisibles par tous (`chmod 644`). L’API
+prend en compte un nouveau match sans redémarrage. Dossier vide :
+l’historique est vide.
+
 ## Changer de version
 
 1. Relever le SHA complet (40 caractères) du commit publié par une exécution
