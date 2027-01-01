@@ -13,6 +13,13 @@ L’API lit les paires `<id>.json` et `<id>.analyse.json` du dossier
 prend en compte un nouveau match sans redémarrage. Dossier vide :
 l’historique est vide.
 
+## Exports
+
+L’API écrit les exports dans le volume Docker nommé `api-exports`, monté sur
+`/exports`. Ne pas le remplacer par un dossier de la VM appartenant à root :
+les exports répondraient 503. L’API limite le volume à 2 Go et supprime les
+exports après 30 jours.
+
 ## Changer de version
 
 1. Relever le SHA complet (40 caractères) du commit publié par une exécution

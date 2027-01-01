@@ -18,7 +18,7 @@ services:
       - front
 
   api:
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-6bf978d2c6a788de446c763cc6d214af66d7440b
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-api:sha-eb0df18b343c4c20e9ed7594d95e83f8368242fb
     restart: unless-stopped
     environment:
       DONNEES_HOST: 192.168.1.69
@@ -26,13 +26,15 @@ services:
     volumes:
       # Résultats de vision copiés à la main sur la VM, jamais dans Git.
       - /srv/resultats:/resultats:ro
+      # Exports générés. Volume nommé : il garde les droits de l’utilisateur kinetix.
+      - api-exports:/exports
     expose:
       - "8000"
     mem_limit: 2g
 
   front:
     # L'interface Kinetix (site construit, servi par son propre Caddy).
-    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-6afdfc17009835f41f9ff4790ea08abc1c0b0ad5
+    image: ghcr.io/insa-sdbd-kinetix/kinetix-front:sha-e9265bc15e35805c5b7202168a93b68a14647543
     restart: unless-stopped
     expose:
       - "80"
@@ -41,3 +43,4 @@ services:
 volumes:
   caddy-data:
   caddy-config:
+  api-exports:
